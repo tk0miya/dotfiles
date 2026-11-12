@@ -89,7 +89,9 @@ autoload -Uz compinit
 compinit -C
 
 # extensions
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+if [ -x ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+    source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 if [ -x /usr/bin/dircolors ]; then
     eval "$(dircolors -b)"
