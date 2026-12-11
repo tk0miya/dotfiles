@@ -31,7 +31,8 @@
 	ci = commit
 	co = checkout
 	glog = log --graph
-	prune-branch = !git branch --merged | grep -Ev '(^[*+]|^ +(main|master|develop|release))' | xargs git branch -d
+	prune-branch = "!f() { base=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); base=${base:-origin/main}; git branch --merged \"$base\" | grep -Ev '(^[*+]|^ +(main|master|develop|release))' | xargs -r git branch -D; }; f"
+    sync = !git fetch origin && git push tk0miya --tags && git prune-branch
 [includeIf "gitdir:~/work/tim/"]
 	path = .git/tim.config
 [includeIf "gitdir:~/work/tim/ash/"]
